@@ -18,11 +18,11 @@ class ListLinked : public List<T> {
 
         T operator [](int pos);
 
-		// Declaración explícita de que la función amiga es template
+		
 		template <typename U>
 		friend std::ostream& operator <<(std::ostream &out, ListLinked<U> &List);
 
-		//Modificacion examen PRA
+		
 		template <typename U>
 		friend ListLinked<U> operator +(ListLinked<U> &I1, U n2);
 
@@ -45,7 +45,7 @@ ListLinked<T>::ListLinked() : first(nullptr), n(0) {}
 template <typename T>
 ListLinked<T>::~ListLinked() {
 
-    // Recorremos todos los nodos, eliminando el nodo y haciendo que el puntero de first apunte al siguiente
+   
     while(first != nullptr) {
 
         Node<T>* aux = first -> next;
@@ -57,7 +57,7 @@ ListLinked<T>::~ListLinked() {
 template <typename T>
 T ListLinked<T>::operator[](int pos) {
 
-    // Definimos un auxiliar para recorrer la lista
+   
     Node<T>* actual = first;
 
 	if (pos < 0 || pos > n - 1) throw std::out_of_range("Posición invalida! \n");
@@ -75,7 +75,7 @@ std::ostream& operator <<(std::ostream &out, ListLinked<T> &List) {
     if (List.n == 0) out << "Lista vacia." << std::endl;
     else {
 		out << "Lista: [";
-        Node<T>* actual = List.first; // Definimos un auxiliar para recorrer la lista
+        Node<T>* actual = List.first; 
 		while (actual != nullptr) { out << actual -> data; if (actual -> next != nullptr) out << ", "; else out << "]" << std::endl; actual = actual -> next; }
 	}
 	out << "=================" << std::endl;
@@ -86,77 +86,77 @@ std::ostream& operator <<(std::ostream &out, ListLinked<T> &List) {
 template <typename T>
 void ListLinked<T>::insert(int pos, T e) {
 
-	// Validamos que la posición sea válida
+	
 	if (pos < 0|| pos > n) throw std::out_of_range("Posición inválida! \n");
 
-    // Creamos un nuevo nodo a partir de e
+    
     Node<T>* nuevo_nodo = new Node<T>(e);
 
-    // Caso especial: Lista vacia
+   
     if (pos == 0) { prepend(e); return; }
 
-    // Definimos un auxiliar para recorrer la lista
+   
     Node<T>* actual = first;
 
-    // Nos desplazamos hasta el puntero que queremos que apunte al nuevo nodo
+    
     for (int i = 0; i < pos - 1; i++) actual = actual -> next;
 
-    // Insertamos el nuevo elemento y actualizamos su puntero
+    
     Node<T>* aux = actual -> next;
     actual -> next = nuevo_nodo;
     nuevo_nodo -> next = aux;
 
-	// Incrementamos el número de elementos de la lista
+	
     n++;
 }
 
 template <typename T>
 void ListLinked<T>::append(T e) {
 
-    // Creamos un nuevo nodo a partir de e
+    
     Node<T>* nuevo_nodo = new Node<T>(e);
 
-    // Caso especial: Lista vacia
+    
     if (first == nullptr) {
         first = nuevo_nodo;
         n++;
     return;
     }
 
-    // Definimos un auxiliar para recorrer la lista
+    
     Node<T>* actual = first;
 
-    // Nos desplazamos hasta el puntero que apunte a nullptr (final de la lista)
+   
     while (actual -> next != nullptr) actual = actual -> next;
 
-    // Insertamos el nuevo elemento
+    
     actual -> next = nuevo_nodo;
 
-	// Incrementamos el número de elementos del array
+	
 	n++;
 }
 
 template <typename T>
 void ListLinked<T>::prepend(T e) {
 
-    // Creamos un nuevo nodo a partir de e
+    
     Node<T>* nuevo_nodo = new Node<T>(e);
 
-	// Colocamos el nuevo elemento al inicio de la lista y actualizamos su puntero
+	
     nuevo_nodo -> next = first;
 	first = nuevo_nodo;
 
-	// Incrementamos el número de elementos del array
+	
 	n++;
 }
 
 template <typename T>
 T ListLinked<T>::remove(int pos) {
 
-	// Validamos que la posición sea válida
+	
 	if (pos < 0 || pos >= n) throw std::out_of_range("Posición inválida! \n");
 
-    // Caso especial: Primera posición
+   
     if (pos == 0) {
 
         Node<T>* aux = first;
@@ -171,16 +171,16 @@ T ListLinked<T>::remove(int pos) {
     }
 
 
-    // Definimos un auxiliar para recorrer la lista
+   
     Node<T>* actual = first;
 
-    // Nos desplazamos hasta el puntero que apunta al elemento a eliminar
+   
     for (int i = 0; i < pos - 1; i++) actual = actual -> next;
 
-    // Nos guardamos una copia del dato del elemento a eliminar
+   
     T dato = actual -> next -> data;
 
-    // Eliminamos el elemento y actualizamos el puntero
+  
     Node<T>* aux = actual -> next;
     actual -> next = aux -> next;
     delete aux;
@@ -194,13 +194,13 @@ T ListLinked<T>::remove(int pos) {
 template <typename T>
 T ListLinked<T>::get(int pos) {
 
-	// Validamos que la posición sea válida
+	
 	if (pos < 0 || pos >= size()) throw std::out_of_range("Posición inválida! \n");
 
-    // Definimos un auxiliar para recorrer la lista
+   
     Node<T>* actual = first;
 
-    // Nos desplazamos hasta el puntero que apunta al elemento a devolver
+   
     for (int i = 0; i < pos - 1; i++) actual = actual -> next;
 
 	return actual -> next -> data;
@@ -209,14 +209,14 @@ T ListLinked<T>::get(int pos) {
 template <typename T>
 int ListLinked<T>::search(T e) {
 
-    // Definimos un auxiliar para recorrer la lista
+ 
     Node<T>* actual = first;
 
-	// Recorremos toda la lista, si entcontramos el elemento, devolvemos el índice
+	
     int i = 0;
 	while (actual != nullptr) { if (actual -> data == e) return i; actual = actual -> next; i++;}
 
-	// Si no hemos encontrado el elemento, devolvemos -1
+	
 	return -1;
 }
 
@@ -233,14 +233,14 @@ ListLinked<T> operator +(ListLinked<T> &I1, T n2) {
     
     ListLinked<T> result;
 
-    // Copiamos los elementos de la primera lista al resultado
+    
     Node<T>* actual = I1.first;
     while (actual != nullptr) {
 	result.append(actual->data);
 	actual = actual->next;
     }
 
-    // Añadimos el nuevo elemento al final del resultado
+   
     result.append(n2);
 
     return result;
