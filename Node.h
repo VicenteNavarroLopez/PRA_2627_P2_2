@@ -13,7 +13,7 @@ class Node {
     Node(T d, Node<T>* n);
     Node(T d);
 
-    // Declaración explícita de que la función amiga es template
+    
 	template <typename U>
 	friend std::ostream& operator <<(std::ostream &out,const Node<U> &Node);
 
