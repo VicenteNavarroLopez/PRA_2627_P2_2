@@ -11,16 +11,16 @@
 template <typename V>
 class BSTreeDict : public Dict<V> {
     private:
-        // ABB con elementos de tipo TableEntry<V>
+       
         BSTree<TableEntry<V>>* tree;
 
     public:
-        // Constructor: crea un ABB vacío en memoria dinámica
+       
         BSTreeDict() {
             tree = new BSTree<TableEntry<V>>();
         }
 
-        // Destructor: libera el ABB (que a su vez libera sus nodos)
+        
         ~BSTreeDict() {
             delete tree;
         }
@@ -46,7 +46,7 @@ class BSTreeDict : public Dict<V> {
         }
 
         V remove(std::string key) override {
-            // BSTree::remove no devuelve el elemento, así que lo buscamos antes
+           
             V val = search(key);
             tree->remove(TableEntry<V>(key));
             return val;
